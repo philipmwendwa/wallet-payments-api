@@ -1,0 +1,62 @@
+### Create a customer (also creates their wallet)
+POST http://localhost:3000/customers
+Content-Type: application/json
+
+{
+  "name": "Alice Wanjiru",
+  "email": "alice@example.com"
+}
+
+### Create a second customer (for transfer testing)
+POST http://localhost:3000/customers
+Content-Type: application/json
+
+{
+  "name": "Bob Otieno",
+  "email": "bob@example.com"
+}
+
+### Fetch a customer with wallet balance
+GET http://localhost:3000/customers/REPLACE_WITH_CUSTOMER_ID
+
+### Deposit funds into a wallet
+POST http://localhost:3000/wallets/REPLACE_WITH_WALLET_ID/deposit
+Content-Type: application/json
+
+{
+  "amount": 5000
+}
+
+### Deposit — validation failure (negative amount)
+POST http://localhost:3000/wallets/REPLACE_WITH_WALLET_ID/deposit
+Content-Type: application/json
+
+{
+  "amount": -100
+}
+
+### Successful transfer between two wallets
+POST http://localhost:3000/transfers
+Content-Type: application/json
+
+{
+  "fromWalletId": "REPLACE_WITH_WALLET_ID_A",
+  "toWalletId": "REPLACE_WITH_WALLET_ID_B",
+  "amount": 1000
+}
+
+### Failed transfer — insufficient funds
+POST http://localhost:3000/transfers
+Content-Type: application/json
+
+{
+  "fromWalletId": "REPLACE_WITH_WALLET_ID_A",
+  "toWalletId": "REPLACE_WITH_WALLET_ID_B",
+  "amount": 999999999
+}
+
+### Fetch a single transfer by ID
+GET http://localhost:3000/transfers/REPLACE_WITH_TRANSACTION_ID
+
+### List a wallet's transactions (paginated)
+GET http://localhost:3000/wallets/REPLACE_WITH_WALLET_ID/transactions?page=1&limit=10
