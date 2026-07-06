@@ -3,6 +3,7 @@ import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TypeOrmModule } from '@nestjs/typeorm';
 import { CustomersModule } from './customers/customers.module';
+import { WalletsModule } from './wallets/wallets.module';
 
 @Module({
   imports: [
@@ -13,6 +14,7 @@ import { CustomersModule } from './customers/customers.module';
       synchronize: true,
     }),
     CustomersModule,
+    WalletsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
