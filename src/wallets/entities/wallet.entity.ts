@@ -22,7 +22,7 @@ export class Wallet {
   customer!: Customer;
 
   @Column({ type: 'int', default: 0 })
-  balance!: number; // stored in minor units (cents)
+  balance!: number;
 
   @CreateDateColumn()
   createdAt!: Date;
