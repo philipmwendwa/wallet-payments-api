@@ -7,7 +7,7 @@ import {
   CreateDateColumn,
   UpdateDateColumn,
 } from 'typeorm';
-import { Customer } from 'src/customers/entitities/customer.entity';
+import { Customer } from '../../customers/entitities/customer.entity';
 
 @Entity()
 export class Wallet {

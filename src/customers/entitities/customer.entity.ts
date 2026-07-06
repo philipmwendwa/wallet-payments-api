@@ -5,7 +5,7 @@ import {
   CreateDateColumn,
   OneToOne,
 } from 'typeorm';
-import { Wallet } from 'src/wallets/entities/wallet.entity';
+import { Wallet } from '../../wallets/entities/wallet.entity';
 
 @Entity()
 export class Customer {
